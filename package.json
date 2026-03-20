@@ -1,0 +1,12 @@
+{
+  "name": "keypad-app",
+  "version": "1.2.0",
+  "description": "Keypad App (Electron Offline) - 2D/3D Keypad + Draft + Export JSON",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^27.0.0"
+  }
+}

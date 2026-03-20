@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Keypad App • ระบบคีย์</title>
+  <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="title">
+        <div class="h1">Keypad App</div>
+        <div class="sub">Offline • คีย์ + Draft + Export JSON</div>
+      </div>
+
+      <div class="keyer">
+        <div class="label">Keyer ID (6 หลัก)</div>
+        <div class="row">
+          <input id="keyerIdInput" class="input" maxlength="6" inputmode="numeric" placeholder="000000"/>
+          <button id="btnSetKeyerId" class="btn">ตั้งค่า / เปลี่ยน</button>
+        </div>
+        <div id="keyerHint" class="hint"></div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- LEFT -->
+      <section class="card">
+        <div class="card-title">คีย์เลข 2 ตัว (รวมเข้ารายการเดิมทันที)</div>
+        <div class="row row-3">
+          <div class="col">
+            <div class="label">เลข (00-99)</div>
+            <input id="twoNum" class="input big" inputmode="numeric" placeholder="เช่น 07" />
+          </div>
+          <div class="col">
+            <div class="label">บน</div>
+            <input id="twoTop" class="input big" inputmode="numeric" placeholder="เช่น 500" />
+          </div>
+          <div class="col">
+            <div class="label">ล่าง</div>
+            <input id="twoBottom" class="input big" inputmode="numeric" placeholder="เช่น 300" />
+          </div>
+          <div class="col col-btn">
+            <div class="label">&nbsp;</div>
+            <button id="btnAdd2D" class="btn primary">เพิ่ม (Enter)</button>
+          </div>
+        </div>
+        <div class="hint">ช่องว่าง=0 • เลข 7 → 07</div>
+
+        <div class="divider"></div>
+
+        <div class="card-title">คีย์เลข 3 ตัว (รวมเข้ารายการเดิมทันที)</div>
+        <div class="row row-3">
+          <div class="col">
+            <div class="label">เลข (000-999)</div>
+            <input id="threeNum" class="input big" inputmode="numeric" placeholder="เช่น 001" />
+          </div>
+          <div class="col">
+            <div class="label">ตรง</div>
+            <input id="threeStraight" class="input big" inputmode="numeric" placeholder="เช่น 100" />
+          </div>
+          <div class="col">
+            <div class="label">โต๊ด</div>
+            <input id="threeTod" class="input big" inputmode="numeric" placeholder="เช่น 50" />
+          </div>
+          <div class="col col-btn">
+            <div class="label">&nbsp;</div>
+            <button id="btnAdd3D" class="btn primary">เพิ่ม (Enter)</button>
+          </div>
+        </div>
+        <div class="hint">ต้องกรอกเลขให้ครบ 3 ตัวเท่านั้น (เช่น 001) • ช่องว่าง=0</div>
+      </section>
+
+      <!-- RIGHT -->
+      <section class="card">
+        <div class="card-title">Paste หลายรายการ</div>
+        <div class="hint">
+          2 ตัว: <b>เลข บน ล่าง</b> • 3 ตัว: <b>เลข ตรง โต๊ด</b> (เว้นวรรคคั่น) • ข้ามบรรทัดผิดและแจ้งจำนวน
+        </div>
+        <textarea id="pasteArea" class="textarea" rows="8" placeholder="07 500 300&#10;42 100 0&#10;123 100 50&#10;001 0 200"></textarea>
+        <div class="row right">
+          <button id="btnPasteAdd" class="btn">เพิ่มทั้งหมดจาก Paste</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="card-title">รายการล่าสุด (บนสุด)</div>
+        <div class="stats">
+          <div><span class="k">ทั้งหมด:</span> <span id="statItems">0</span> รายการ</div>
+          <div><span class="k">ยอดรวม:</span> <span id="statTotal">0</span> บาท</div>
+          <div><span class="k">Draft:</span> <span id="statDraft">ยังไม่บันทึก</span></div>
+        </div>
+
+        <div class="list" id="list"></div>
+
+        <div class="row actions">
+          <button id="btnClear" class="btn danger">ล้างรายการ</button>
+          <div class="spacer"></div>
+          <button id="btnExport" class="btn primary">Export Batch JSON</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div id="status" class="status">พร้อมทำงาน</div>
+      <div class="version">v1.2 • npm start</div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
